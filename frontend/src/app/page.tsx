@@ -1,11 +1,16 @@
 
+"use client";
+
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 const destinations = [
   {
     name: "Bangkok",
     country: "Thailand",
     hotels: "120+ stays",
+    slug: "bangkok",
     image:
       "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=85",
   },
@@ -13,6 +18,7 @@ const destinations = [
     name: "Phuket",
     country: "Thailand",
     hotels: "95+ stays",
+    slug: "phuket",
     image:
       "https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=900&q=85",
   },
@@ -20,6 +26,7 @@ const destinations = [
     name: "Pattaya",
     country: "Thailand",
     hotels: "80+ stays",
+    slug: "pattaya",
     image:
       "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=85",
   },
@@ -27,6 +34,7 @@ const destinations = [
     name: "Chiang Mai",
     country: "Thailand",
     hotels: "65+ stays",
+    slug: "chiang-mai",
     image:
       "https://images.unsplash.com/photo-1513415564515-763d91423bdd?auto=format&fit=crop&w=900&q=85",
   },
@@ -34,6 +42,7 @@ const destinations = [
 
 const hotels = [
   {
+    id: "riverside-grand",
     name: "The Riverside Grand Hotel",
     location: "Bangkok, Thailand",
     price: "฿3,500",
@@ -43,6 +52,7 @@ const hotels = [
       "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85",
   },
   {
+    id: "tropical-paradise",
     name: "Tropical Paradise Resort",
     location: "Phuket, Thailand",
     price: "฿4,200",
@@ -52,6 +62,7 @@ const hotels = [
       "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=85",
   },
   {
+    id: "mountain-view",
     name: "Mountain View Retreat",
     location: "Chiang Mai, Thailand",
     price: "฿2,800",
@@ -63,14 +74,25 @@ const hotels = [
 ];
 
 export default function Home() {
+  const router = useRouter();
+  const [selectedDestination, setSelectedDestination] = useState("");
+
+  function handleExploreStays() {
+    if (selectedDestination) {
+      router.push(`/destinations/${selectedDestination}`);
+    } else {
+      router.push("/destinations");
+    }
+  }
+
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#20251f]">
       {/* Navigation */}
       <header className="sticky top-0 z-50 border-b border-black/5 bg-white/95 backdrop-blur">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <a href="#" className="text-2xl font-bold tracking-tight">
+          <Link href="/" className="text-2xl font-bold tracking-tight">
             TravelMate<span className="text-[#c58b48]"> AI.</span>
-          </a>
+          </Link>
 
           <div className="hidden items-center gap-9 text-sm font-medium text-gray-600 md:flex">
             <a href="#destinations" className="transition hover:text-[#c58b48]">
@@ -111,6 +133,7 @@ export default function Home() {
               "url('https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=2000&q=90')",
           }}
         />
+
         <div className="absolute inset-0 bg-gradient-to-r from-[#172a23]/95 via-[#172a23]/70 to-transparent" />
 
         <div className="relative mx-auto max-w-7xl px-6 py-28 md:py-36">
@@ -145,34 +168,55 @@ export default function Home() {
       <section className="relative z-10 mx-auto -mt-10 max-w-6xl px-5">
         <div className="grid gap-4 rounded-2xl bg-white p-6 shadow-xl shadow-black/10 md:grid-cols-4 md:items-end md:p-8">
           <div>
-            <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-500">
+            <label
+              htmlFor="destination"
+              className="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-500"
+            >
               Destination
             </label>
-            <select className="w-full rounded-lg border border-gray-200 bg-white px-3 py-3 text-sm outline-none focus:border-[#c58b48]">
+
+            <select
+              id="destination"
+              value={selectedDestination}
+              onChange={(event) => setSelectedDestination(event.target.value)}
+              className="w-full rounded-lg border border-gray-200 bg-white px-3 py-3 text-sm outline-none focus:border-[#c58b48]"
+            >
               <option value="">Where to?</option>
-              <option>Bangkok</option>
-              <option>Phuket</option>
-              <option>Pattaya</option>
-              <option>Chiang Mai</option>
-              <option>Krabi</option>
+              <option value="bangkok">Bangkok</option>
+              <option value="phuket">Phuket</option>
+              <option value="pattaya">Pattaya</option>
+              <option value="chiang-mai">Chiang Mai</option>
+              <option value="krabi">Krabi</option>
             </select>
           </div>
 
           <div>
-            <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-500">
+            <label
+              htmlFor="checkin"
+              className="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-500"
+            >
               Check-in
             </label>
+
             <input
+              id="checkin"
               type="date"
               className="w-full rounded-lg border border-gray-200 px-3 py-3 text-sm outline-none focus:border-[#c58b48]"
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-500">
+            <label
+              htmlFor="guests"
+              className="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-500"
+            >
               Guests
             </label>
-            <select className="w-full rounded-lg border border-gray-200 bg-white px-3 py-3 text-sm outline-none focus:border-[#c58b48]">
+
+            <select
+              id="guests"
+              className="w-full rounded-lg border border-gray-200 bg-white px-3 py-3 text-sm outline-none focus:border-[#c58b48]"
+            >
               <option>2 Adults</option>
               <option>1 Adult</option>
               <option>3 Adults</option>
@@ -181,12 +225,13 @@ export default function Home() {
             </select>
           </div>
 
-          <a
-            href="#hotels"
+          <button
+            type="button"
+            onClick={handleExploreStays}
             className="rounded-lg bg-[#253c32] px-6 py-3.5 text-center text-sm font-bold text-white transition hover:bg-[#365747]"
           >
             Explore Stays →
-          </a>
+          </button>
         </div>
       </section>
 
@@ -197,40 +242,54 @@ export default function Home() {
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#b17c42]">
               Explore the beauty
             </p>
+
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
               Popular destinations
             </h2>
+
             <p className="mt-3 text-sm text-gray-500">
               Find your next favourite place in Thailand.
             </p>
           </div>
-          <span className="text-sm font-semibold text-[#9a713f]">
+
+          <Link
+            href="/destinations"
+            className="text-sm font-semibold text-[#9a713f] transition hover:underline"
+          >
             Explore all destinations →
-          </span>
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {destinations.map((destination) => (
-            <article
-              key={destination.name}
+            <Link
+              key={destination.slug}
+              href={`/destinations/${destination.slug}`}
               className="group overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
             >
               <div
                 className="h-64 bg-cover bg-center transition duration-500 group-hover:scale-105"
                 style={{ backgroundImage: `url('${destination.image}')` }}
               />
+
               <div className="p-5">
                 <p className="text-xs font-medium text-gray-400">
                   {destination.country}
                 </p>
+
                 <div className="mt-1 flex items-center justify-between">
                   <h3 className="text-xl font-bold">{destination.name}</h3>
+
                   <span className="text-xs font-semibold text-[#b17c42]">
                     {destination.hotels}
                   </span>
                 </div>
+
+                <p className="mt-4 text-sm font-semibold text-[#9a713f]">
+                  Explore stays →
+                </p>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </section>
@@ -242,9 +301,11 @@ export default function Home() {
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#b17c42]">
               Handpicked stays
             </p>
+
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
               Places you will love
             </h2>
+
             <p className="mt-3 text-sm text-gray-500">
               Discover stays for your next Thailand adventure.
             </p>
@@ -253,7 +314,7 @@ export default function Home() {
           <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
             {hotels.map((hotel) => (
               <article
-                key={hotel.name}
+                key={hotel.id}
                 className="overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
               >
                 <div
@@ -270,6 +331,7 @@ export default function Home() {
                     <span className="text-sm text-gray-500">
                       {hotel.location}
                     </span>
+
                     <span className="text-sm font-bold text-[#b17c42]">
                       ★ {hotel.rating}
                     </span>
@@ -280,18 +342,22 @@ export default function Home() {
                   <div className="mt-5 flex items-center justify-between border-t border-gray-100 pt-5">
                     <p className="text-sm text-gray-500">
                       Starting from
+
                       <span className="mt-1 block text-lg font-bold text-[#253c32]">
                         {hotel.price}
+
                         <span className="text-xs font-normal text-gray-400">
-                          {" "}
-                          / night
+                          {" "} / night
                         </span>
                       </span>
                     </p>
 
-                    <button className="rounded-full border border-[#253c32] px-5 py-2.5 text-sm font-semibold text-[#253c32] transition hover:bg-[#253c32] hover:text-white">
+                    <Link
+                      href={`/hotels/${hotel.id}`}
+                      className="rounded-full border border-[#253c32] px-5 py-2.5 text-sm font-semibold text-[#253c32] transition hover:bg-[#253c32] hover:text-white"
+                    >
                       View stay
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </article>
@@ -306,9 +372,11 @@ export default function Home() {
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#b17c42]">
             Travel smarter
           </p>
+
           <h2 className="mt-4 text-3xl font-bold md:text-4xl">
             A more personal way to travel.
           </h2>
+
           <p className="mx-auto mt-5 max-w-2xl leading-8 text-gray-500">
             TravelMate AI aims to make hotel discovery easier by understanding
             what matters to every traveller and helping them find stays that
@@ -320,13 +388,17 @@ export default function Home() {
       {/* Footer */}
       <footer className="bg-[#1d3028] px-6 py-10 text-white">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 sm:flex-row">
-          <a href="#" className="text-2xl font-bold">
+          <Link href="/" className="text-2xl font-bold">
             TravelMate<span className="text-[#d6a66b]"> AI.</span>
-          </a>
+          </Link>
+
           <p className="text-center text-xs text-white/60">
             © 2026 TravelMate AI. Built for better journeys.
           </p>
-          <p className="text-xs text-white/60">Made with care in India.</p>
+
+          <p className="text-xs text-white/60">
+            Made with care in India.
+          </p>
         </div>
       </footer>
     </main>
