@@ -1,4 +1,6 @@
 
+import Link from "next/link";
+
 const destinations = [
   {
     name: "Bangkok",
@@ -83,12 +85,19 @@ export default function Home() {
           </div>
 
           <div className="flex items-center gap-3">
-            <button className="hidden rounded-full px-4 py-2 text-sm font-semibold transition hover:bg-gray-100 sm:block">
+            <Link
+              href="/login"
+              className="hidden rounded-full px-4 py-2 text-sm font-semibold transition hover:bg-gray-100 sm:block"
+            >
               Log in
-            </button>
-            <button className="rounded-full bg-[#253c32] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#365747]">
+            </Link>
+
+            <Link
+              href="/signup"
+              className="rounded-full bg-[#253c32] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#365747]"
+            >
               Sign up
-            </button>
+            </Link>
           </div>
         </nav>
       </header>
